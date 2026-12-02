@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수달봇과 달빛 금고</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><strong>🦦 수달봇과 달빛 금고</strong><span id="progress"></span></header>
+<section class="intro"><p>달빛 연구소</p><h1>별빛을 되찾자!</h1><p>수달봇에게 코드를 입력해 미로를 지나고, 허가받은 친구에게만 금고를 열어 주세요.</p></section>
+<nav id="levels" aria-label="난이도"></nav>
+<div class="layout">
+<section class="panel field"><p class="tag" id="concept"></p><h2 id="mission"></h2><p id="rules"></p>
+<div id="maze" aria-label="수달봇 미로"></div>
+<p class="legend">🦦 수달봇　🪪 출입증　🔒 금고　🌟 별빛</p>
+<p id="status" role="status"></p><ul id="audit"></ul></section>
+<section class="panel console"><h2><label for="editor">수달봇 명령어</label></h2><p>직접 입력하거나 명령을 눌러 추가하세요. 위에서 아래로 한 줄씩 실행해요.</p>
+<textarea id="editor" rows="8" maxlength="1500" spellcheck="false"></textarea>
+<div id="commands" aria-label="사용할 수 있는 명령"></div>
+<div class="actions"><button class="primary" id="run">▶ 실행</button><button id="pause" disabled>일시정지</button><button id="restart">다시 시작</button></div>
+<button id="hint" aria-expanded="false" aria-controls="hintText">힌트</button><p id="hintText" hidden></p>
+</section></div>
+<footer><label><input type="checkbox" id="motion"> 움직임 줄이기</label><button id="wipe">저장 데이터 초기화</button></footer>
+</main><script type="module" src="game.mjs"></script></body></html>
