@@ -1,0 +1,19 @@
+[global]
+developmentMode = false
+
+[theme]
+base = "dark"
+primaryColor = "#c9ed84"
+backgroundColor = "#101819"
+secondaryBackgroundColor = "#162323"
+textColor = "#edf4ec"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
