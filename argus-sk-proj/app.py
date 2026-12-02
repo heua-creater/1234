@@ -2,6 +2,7 @@
 import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -31,27 +32,14 @@ ACTION = {
 }
 
 st.set_page_config(page_title="ARGUS v2.0", page_icon="🛡️", layout="wide")
-st.html("""
-<style>
-:root { color-scheme: dark; }
-.stApp { background: #101819; color: #edf4ec; }
-[data-testid="stSidebar"] { background: #152120; }
-[data-testid="stHeader"] { background: #101819; }
-[data-testid="stAppDeployButton"] { display: none; }
-[data-testid="stMainBlockContainer"] { max-width: 90rem; padding-top: 2.6rem; }
-.argus-header { padding: 1.6rem 2rem; border: 1px solid #34504c;
-  border-radius: 1rem; background: linear-gradient(105deg,#152727,#182c28 66%,#27402c);
-  margin-bottom: 1.2rem; }
-.argus-header h1 { font-weight: 750; margin: 0; letter-spacing: -.04em; }
-.argus-header p { color: #b9cebc; margin: .3rem 0 0; }
-.argus-mark { color: #d5ef8d; font: 700 .72rem monospace; letter-spacing: .16em; }
-[data-testid="stMetric"] { background: #162323; padding: .9rem 1rem;
-  border: 1px solid #30433e; border-radius: .65rem; }
-</style>
-""")
 
 with st.sidebar:
     st.header("관제 설정")
+    dark = st.session_state.get("dark_theme", False)
+    if st.button("밝은 화면" if dark else "검은 화면", key="theme-switch"):
+        dark = not dark
+        st.session_state["dark_theme"] = dark
+        st.rerun()
     mode = st.radio("데이터 환경", ("demo", "live"),
                     format_func={"demo": "데모", "live": "실제 Wazuh"}.get)
     label = "데모" if mode == "demo" else "실제 Wazuh"
@@ -60,6 +48,10 @@ with st.sidebar:
     if mode == "demo" and st.button("샘플 로그 추가"):
         append_demo(DEMO, 8)
     st.caption("시간은 UTC 기준입니다.")
+
+style = Path(__file__).with_name("dashboard.css").read_text(encoding="utf-8")
+theme = "dark" if dark else "light"
+st.html(f'<style>{style}</style><span hidden data-argus-theme="{theme}"></span>')
 
 st.html(f"""
 <div class="argus-header">
@@ -72,8 +64,13 @@ st.html(f"""
 
 def investigation(event, store):
     st.subheader("이벤트 조사")
-    st.metric("위험 점수", f"{event['score']} / 100")
-    st.progress(event["score"] / 100)
+    score = event["score"]
+    tone, risk = ("danger", "고위험") if score >= 70 else (
+        ("warning", "주의") if score >= 40 else ("normal", "낮음")
+    )
+    with st.container(key=f"risk-{tone}"):
+        st.metric(f"위험 점수 · {risk}", f"{score} / 100")
+        st.progress(score / 100)
     st.text(f"{event['level']} · {event['host']} · {event['source']}")
     st.text(f"{event['timestamp']} · 규칙 {event['rule_id']}")
     st.text(f"출발지 {event['src_ip'] or '미기록'} · 사용자 {event['user'] or '미기록'}")
@@ -153,10 +150,20 @@ def dashboard():
                                    for k in ("src_ip", "user", "host", "rule_id", "message")))
         ]
         overview = st.columns(4)
-        overview[0].metric("필터 결과", len(visible))
-        overview[1].metric("고위험 · 70점 이상", sum(r["score"] >= 70 for r in visible))
-        overview[2].metric("발생 시스템", len({r["host"] for r in visible}))
-        overview[3].metric("수집 파일", f"{sum(r['status'] == 'ready' for r in status)} / 2")
+        high_risk = sum(r["score"] >= 70 for r in visible)
+        ready = sum(r["status"] == "ready" for r in status)
+        metrics = [
+            ("normal", "필터 결과", len(visible)),
+            ("danger" if high_risk else "success", "고위험 · 70점 이상", high_risk),
+            ("normal", "발생 시스템", len({r["host"] for r in visible})),
+            ("success" if ready == 2 else "warning", "수집 파일", f"{ready} / 2"),
+        ]
+        descriptions = {"danger": "조사 필요", "success": "정상", "warning": "파일 상태 확인"}
+        for index, (column, (tone, title, value)) in enumerate(zip(overview, metrics)):
+            with column, st.container(key=f"summary-{tone}-{index}"):
+                st.metric(title, value)
+                if tone != "normal":
+                    st.caption(descriptions[tone])
         st.caption("최근 저장 이벤트 최대 5,000건을 표시합니다. Alerts와 Archives의 행은 각각 집계합니다.")
         if visible:
             left, right = st.columns([2.45, 1], gap="large")
@@ -171,12 +178,20 @@ def dashboard():
                 with st.expander("로그 레벨·사용자별 통계"):
                     counts = Counter(r["level"] for r in visible)
                     severity = pd.DataFrame([{"등급": level, "이벤트": counts[level]} for level in LEVELS])
-                    chart = alt.Chart(severity).mark_bar(color="#bfe481").encode(
+                    colors = (["#8292aa", "#70a4ff", "#6cceca", "#f2bd62", "#ff9b70", "#fa8792",
+                               "#f18aba", "#c6a0ff"] if dark else
+                              ["#64748b", "#315dc2", "#117b77", "#a15b00", "#bd430a", "#c42c44",
+                               "#a42c66", "#6b42b7"])
+                    ink = "#e2e8f0" if dark else "#25344a"
+                    chart = alt.Chart(severity).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
                         x=alt.X("등급:N", sort=list(LEVELS), axis=alt.Axis(labelAngle=-35)),
                         y=alt.Y("이벤트:Q", axis=alt.Axis(tickMinStep=1)),
                         tooltip=["등급:N", "이벤트:Q"],
+                        color=alt.Color("등급:N", scale=alt.Scale(domain=list(LEVELS), range=colors), legend=None),
+                    ).configure(background="transparent").configure_axis(
+                        labelColor=ink, titleColor=ink, gridColor="#28313c" if dark else "#e2e8f0",
                     )
-                    st.altair_chart(chart, width="stretch")
+                    st.altair_chart(chart, width="stretch", theme=None)
                     users = Counter(r["user"] for r in visible if r["user"])
                     if users:
                         st.dataframe([{"사용자": u, "이벤트": n} for u, n in users.most_common(20)],
@@ -201,6 +216,11 @@ def dashboard():
 
     with sources_tab:
         st.subheader("Wazuh JSONL 읽기 상태")
+        for source in status:
+            show = st.success if source["status"] == "ready" else (
+                st.warning if source["status"] == "missing" else st.error
+            )
+            show(f"{source['source']} · {STATUS[source['status']]}")
         st.caption("이 화면은 파일 읽기 상태를 표시합니다. 에이전트 연결은 Wazuh Dashboard에서 확인하세요.")
         st.dataframe([{
             "원본": r["source"], "상태": STATUS[r["status"]], "파일": r["path"],

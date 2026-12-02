@@ -11,7 +11,7 @@ Windows 바탕화면의 `SK-PROJECT`에 VMware Workstation Pro 17의 VM을 역�
 | Wazuh Manager, ARGUS | `Master-Ubuntu-sk-proj` | `ubuntu-master-sk-proj` | Ubuntu 18.04.5 LTS | `192.168.100.150` |
 | 사용자 PC | `Client-Ubuntu-sk-proj` | `ubuntu-client-sk-proj` | Ubuntu 18.04.5 LTS | `192.168.100.128` |
 | 보호 대상 서버 | `Rocky-Linux-sk-proj` | `rocky-linux-sk-proj` | Rocky Linux 8 | `192.168.100.130` |
-| 실습용 VM | `Kali-Linux-sk-proj` | `kali-linux-sk-proj` | Kali Linux 2025.4 | `192.168.100.134` |
+| 실습용 VM | `Kali-Linux-sk-proj` | `kali-linux-sk-proj` | Kali Linux 2018.4 (이 PC의 실습용 ISO) | `192.168.100.134` |
 
 공통 대역 예시는 `192.168.100.0/24`입니다. 각 Linux 터미널에서 `hostname`과 `ip -br address`로 이름과 주소를 확인하세요. Windows에서는 VMware의 Virtual Network Editor에서 실습 VMnet의 대역을 확인합니다. 아래 명령은 IP, 호스트명, VMware 설정을 변경하지 않습니다.
 
@@ -49,6 +49,8 @@ VM 브라우저에서 [ARGUS 데모](http://127.0.0.1:8501)를 엽니다. VM에 
 Windows와 Ubuntu용 잠금 파일에 패키지 버전과 해시를 고정했습니다. Ubuntu 잠금은 Python 3.12와 `x86_64-manylinux_2_17` 바이너리를 기준으로 생성했습니다. 실제 Ubuntu VMware에서 위 import 명령으로 최종 점검하세요. [uv 명령 참조](https://docs.astral.sh/uv/reference/cli/) · [Streamlit 1.52.2](https://pypi.org/project/streamlit/1.52.2/) · [ReportLab 4.4.7](https://pypi.org/project/reportlab/4.4.7/)
 
 ## 4. 데모 확인 순서
+
+기본 테마는 밝은 화면입니다. 사이드바에서 **검은 화면**을 누르면 전환되고, **밝은 화면**을 누르면 돌아옵니다.
 
 1. 데모 모드에서 데이터가 나타나는지 확인합니다. 최초 실행에서 샘플 JSONL이 생성됩니다.
 2. 검색에 `192.168.100.134`를 넣고 Rocky와 높은 심각도를 선택합니다. 이벤트를 골라 위험 점수와 근거를 확인합니다.
