@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장면 채집소</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="./"><span>◈</span> 장면 채집소</a><button id="download" class="accent">PNG 다운로드</button></header>
+<main class="desk">
+<section class="panel controls"><h2>장면 편집</h2>
+<label class="upload"><span>＋ 이미지 불러오기</span><small>PNG · JPEG</small><input id="upload" type="file" accept="image/png,image/jpeg"></label>
+<label>문구<textarea id="words" rows="4" maxlength="2000"></textarea></label>
+<div class="split"><label>글자 크기 <output id="sizeValue"></output><input id="size" type="range" min="24" max="170"></label><label>색상<input id="color" type="color"></label></div>
+<label>가로 위치<input id="x" type="range" min="0" max="100"></label>
+<label>세로 위치<input id="y" type="range" min="0" max="100"></label>
+<label>사진 어둡기<input id="shade" type="range" min="0" max="75"></label>
+</section>
+<section class="work"><div class="toolbar"><h1>작업 캔버스</h1><div id="ratios" aria-label="화면 비율"><button data-ratio="square">1:1</button><button data-ratio="poster">4:5</button><button data-ratio="story">9:16</button></div></div>
+<div class="stage"><canvas id="preview" role="img" aria-label="이미지와 문구 합성 미리보기"></canvas></div>
+<div class="foot"><span id="dimensions"></span><span>이미지는 이 브라우저에서 처리됩니다.</span></div><p id="status" role="status"></p>
+</section>
+<section class="panel library"><h2>내 장면</h2><label>템플릿 이름<input id="name" maxlength="70" placeholder="새 장면 이름"></label><button id="create">새 템플릿 저장</button><ul id="templates"></ul>
+<div class="group"><button id="update" disabled>선택한 템플릿 수정</button><button id="remove" disabled>선택한 템플릿 삭제</button></div>
+<div class="group backups"><button id="export">JSON 내보내기</button><label class="fileButton">JSON 가져오기<input id="import" type="file" accept=".json,application/json"></label></div>
+</section>
+</main><script type="module" src="app.mjs"></script></body></html>
