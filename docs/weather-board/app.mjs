@@ -52,7 +52,15 @@ function liveView(){
  }));
  $('liveRows').replaceChildren(...daily.map(item=>rowCells([item.record_date,item.normalized_value+' '+item.unit,
   stamp(item.source_time),stamp(item.fetched_at),link(item)])));
- $('delta').textContent=changeText(archive.length===2?archive.map(entry=>entry.row):daily);
+ const comparison=archive.length===2?archive.map(entry=>entry.row):daily;
+ $('delta').textContent=changeText(comparison);
+ $('trend').replaceChildren(...comparison.slice(-2).map(item=>{
+  const point=document.createElement('li'), day=document.createElement('span'), value=document.createElement('strong');
+  day.textContent=item.record_date;
+  value.textContent=item.normalized_value+' '+item.unit;
+  point.append(day,value);
+  return point;
+ }));
  $('receipts').replaceChildren(...archive.map(({row,raw})=>{
   const block=document.createElement('section'), title=document.createElement('h3'), pre=document.createElement('pre');
   title.textContent=row.record_date+' · '+row.normalized_value+' '+row.unit;
