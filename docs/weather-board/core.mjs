@@ -9,7 +9,7 @@ export function normalize(row){
  if (!row || !Number.isFinite(row.normalized_value) || !row.signal_id || !row.unit ||
      !row.source_name || !row.source_url?.startsWith('https://') || row.record_timezone!==zone ||
      !Number.isFinite(Date.parse(row.fetched_at)) || dateKey(row.fetched_at)!==row.record_date ||
-     !Number.isFinite(Date.parse(row.source_time))) throw failure('schema_error');
+     (row.source_time!==null && !Number.isFinite(Date.parse(row.source_time)))) throw failure('schema_error');
  return {...row};
 }
 export function actual(raw, now){

@@ -8,7 +8,7 @@ const fixtureNames={
 };
 const dailyKey='weather-board:live:v1';
 const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'medium'});
-const stamp=value=>time.format(new Date(value));
+const stamp=value=>value?time.format(new Date(value)):'제공되지 않음';
 let live=empty(),sample=empty(),archive=[];
 const storageMessage=()=>{
  $('liveStatus').textContent+=' · 브라우저 저장 공간을 사용할 수 없습니다.';
