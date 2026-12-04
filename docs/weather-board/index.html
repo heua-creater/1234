@@ -1,8 +1,11 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울 기온 관측소</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">◉</span> 서울 기온 관측소</a><nav aria-label="대시보드 메뉴"><a href="#history">일별 기록</a><a href="#replay">장애 테스트</a></nav></header>
+<body><header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"></span> 서울 기온 관측소</a><nav aria-label="대시보드 메뉴"><a href="#history">일별 기록</a><a href="#replay">장애 테스트</a></nav></header>
 <main>
-<div class="mast"><div><p class="eyebrow">서울 · 지상 2m 기온</p><h1>서울의 온도</h1></div><button id="refresh"><span aria-hidden="true">↻</span> 지금 조회하기</button></div>
-<section class="reading" aria-labelledby="reading-title"><div class="hero-reading"><div class="orbit" aria-hidden="true"></div><div class="reading-content"><h2 id="reading-title">현재 기온</h2><p id="temperature"></p><p id="liveStatus" role="status"></p></div></div><aside class="facts"><h2>관측 정보</h2><dl id="facts"></dl></aside></section>
+<section class="reading" aria-labelledby="reading-title">
+<div class="hero-reading"><div class="reading-content"><p class="eyebrow">서울 · 지상 2m 기온</p><h1 id="reading-title">서울의 온도</h1><p id="temperature"></p><p id="liveStatus" role="status"></p></div>
+<button id="refresh"><span aria-hidden="true">↻</span> 지금 조회하기</button></div>
+<aside class="facts" aria-label="관측 정보"><dl id="facts"></dl></aside>
+</section>
 <section class="panel" id="history"><div class="section-head"><h2>실제 일별 기록</h2><p id="delta"></p></div><ol id="trend" aria-label="최근 기록 비교"></ol><p class="muted">공개 보존 기록을 우선 표시합니다. 조회 결과는 이 브라우저에도 날짜별로 저장됩니다.</p><div class="table"><table><thead><tr><th scope="col">조회 날짜</th><th scope="col">기온</th><th scope="col">출처 시각</th><th scope="col">조회 시각</th><th scope="col">출처</th></tr></thead><tbody id="liveRows"></tbody></table></div>
 <details><summary>과제 플랫폼 영수증에 입력할 값</summary><div id="receipts"></div></details></section>
 <section class="panel" id="replay"><div class="section-head"><h2>장애 테스트</h2><span class="tag">합성 데이터</span></div><p class="muted">테스트나 초기화는 실제 기록에 영향을 주지 않습니다.</p>
