@@ -1,3 +1,4 @@
+import {buildExport} from './export.mjs';
 import {dateKey,sourceUrl,actual,empty,success,failed,delta,fetchReading,replay,errorLabels} from './core.mjs';
 
 const $=id=>document.getElementById(id);
@@ -39,6 +40,17 @@ function liveView(){
  const rows=new Map(live.rows.map(row=>[row.record_date,row]));
  for(const entry of archive)rows.set(entry.row.record_date,entry.row);
  const daily=[...rows.values()].sort(byDate);
+ const download=$('downloadCsv');
+ download.disabled=daily.length===0;
+ download.onclick=()=>{
+  const exported=buildExport(daily);
+  if(!exported)return;
+  const url=URL.createObjectURL(new Blob([exported.text],{type:exported.mime}));
+  const anchor=document.createElement('a');
+  anchor.href=url;anchor.download=exported.filename;
+  document.body.append(anchor);anchor.click();anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
  const row=live.rows.at(-1)||daily.at(-1);
  $('temperature').textContent=row?row.normalized_value+' '+row.unit:'–';
  $('liveStatus').textContent=live.freshness==='stale'?'마지막 정상값 · '+errorLabels[live.error_code]:
