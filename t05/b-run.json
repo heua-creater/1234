@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-12-07T16:48:44+09:00",
+  "endedAt": "2026-12-07T16:49:40+09:00",
+  "startCommit": "86a8751d9e30e32dabdd55ccacea3941cdf60d02",
+  "endCommit": "2994f09fd9a27778a167b7673d9130da28a6808a",
+  "requests": 1,
+  "runs": 2,
+  "failedRuns": 1
+}
