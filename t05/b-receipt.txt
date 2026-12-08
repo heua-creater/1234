@@ -4,3 +4,5 @@ A handoff SHA-256 at the patch base, independently checked after receipt:
 549ff9cd39c025d8292ee78332806aec56c435b9c5c0cd7a48c3198db63a9573  -
 The patch reports zero handoff omissions. It contains no recorded input-document digest or complete initial-run transcript.
 Both original patch commit IDs were reconstructed exactly. The fixed checks were unchanged and the final 10/10 was independently reproduced.
+
+The user supplied a screenshot showing the free plan indicator alongside the submitted patch and its matching source commit. The screenshot was not published.
