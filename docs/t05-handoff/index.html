@@ -37,4 +37,8 @@ CSV-01, CSV-02, CSV-03, CSV-04, CSV-05, CSV-06, CSV-09가 통과했습니다. �
 
 `t05/fixed.md`와 `t05/check.mjs`의 검사 기준과 코드는 보존합니다. A의 결과 및 실행 기록을 덮어쓰지 않습니다. 실제 관측 및 보존 데이터, 합성 테스트 데이터, 기존 조회·저장 동작과 합성 영역은 수정 범위에서 제외합니다. A와 B에 각각 25분 및 AI 요청 1회 상한을 적용합니다.
 </pre></details></section>
+<section><h2>새 작업 폴더에서 재현</h2><p>인수인계 커밋을 빈 작업 폴더에 풀어 <code>node t05/check.mjs</code>를 실행했습니다. A가 남긴 기록과 같은 CSV-07·08·10 실패, 7/10을 재현했습니다. 이어 B의 패치를 적용한 최종 소스에서는 같은 명령으로 10/10을 확인했습니다.</p>
+<ul><li><a href="https://github.com/heua-creater/1234/blob/6070a2f23ad58d74b6cc906dcaba09f028294e8a/t05/check.mjs">시작 전에 고정한 검사 코드</a></li>
+<li><a href="https://github.com/heua-creater/1234/blob/86a8751d9e30e32dabdd55ccacea3941cdf60d02/t05/a-results.txt">A 종료 검사 기록</a></li>
+<li><a href="https://github.com/heua-creater/1234/blob/560e97de57880e9d44c1bd3ebbb1e447caf000bc/t05/b-results.txt">B 종료 검사 기록</a></li></ul></section>
 <section><h2>다음 작업에서의 도구 선택</h2><p>이전 작업을 이어받을 때는 고정 검사를 변경 없이 재현하고, 정해진 시간과 요청 수 안에 남은 검사를 통과시키는 도구를 우선 선택합니다.</p></section></main></body></html>
