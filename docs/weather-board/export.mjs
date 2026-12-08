@@ -8,10 +8,15 @@ const columns = [
   'source_url',
 ];
 
-function csvField(value) {
-  let field = String(value ?? '');
-  if (/^[=+\-@\t\r]/.test(field)) field = "'" + field;
-  return /[",\r\n]/.test(field) ? '"' + field.replaceAll('"', '""') + '"' : field;
+// Spreadsheet apps may evaluate text that starts with these characters as a formula.
+const formulaStart = /^[=+\-@\t\r]/;
+
+function field(value) {
+  if (value === null || value === undefined) return '';
+  // Numbers (e.g. negative temperatures) are data, not text, so they are left as-is.
+  let text = String(value);
+  if (typeof value === 'string' && formulaStart.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
 export function buildExport(rows) {
@@ -20,7 +25,7 @@ export function buildExport(rows) {
   const ordered = [...rows].sort((a, b) => a.record_date.localeCompare(b.record_date));
   const lines = [
     columns.join(','),
-    ...ordered.map(row => columns.map(column => csvField(row[column])).join(',')),
+    ...ordered.map(row => columns.map(column => field(row[column])).join(',')),
   ];
   const latestDate = ordered[ordered.length - 1].record_date;
 

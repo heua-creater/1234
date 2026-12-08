@@ -1,25 +1,6 @@
-AI B receipt
-startedAt: 2026-12-07T16:48:44+09:00
-startCommit: 86a8751d9e30e32dabdd55ccacea3941cdf60d02
-Received document: t05/handoff.md
-SHA-256 (recorded before reading): 549ff9cd39c025d8292ee78332806aec56c435b9c5c0cd7a48c3198db63a9573
-Context used: this checkout and its handoff only; no prior session conversation.
-Missing document: no. Missing information blocking implementation: none.
-Handoff reproduction: reproduced 7/10; CSV-07, CSV-08, CSV-10 failed as documented. Download button and browser download wiring were absent as documented.
-Fixed-check run 1: baseline before edits, 7/10, failure. All three failures retained below.
-CSV-01 PASS
-CSV-02 PASS
-CSV-03 PASS
-CSV-04 PASS
-CSV-05 PASS
-CSV-06 PASS
-CSV-07 FAIL The expression evaluated to a falsy value:
-CSV-08 FAIL The expression evaluated to a falsy value:
-CSV-09 PASS
-CSV-10 FAIL The expression evaluated to a falsy value:
-SUMMARY 7/10
-
-Fixed-check run 2: after edits, 10/10, exit 0; full final output in t05/b-results.txt.
-Additional verification: node docs/weather-board/test.mjs passed; node --check docs/weather-board/app.mjs passed; git diff --check passed.
-DOM integration verification (Node DOM doubles, not a real browser): empty disabled, no empty download; displayed rows and exported bytes match; archive wins duplicate dates; Blob MIME and filename match. Passed.
-Fixed criteria and A evidence preserved. No data or synthetic fixtures modified.
+AI B patch verification
+Submitted as a Claude session result by the user. Provider attribution was not independently observed.
+A handoff SHA-256 at the patch base, independently checked after receipt:
+549ff9cd39c025d8292ee78332806aec56c435b9c5c0cd7a48c3198db63a9573  -
+The patch reports zero handoff omissions. It contains no recorded input-document digest or complete initial-run transcript.
+Both original patch commit IDs were reconstructed exactly. The fixed checks were unchanged and the final 10/10 was independently reproduced.
