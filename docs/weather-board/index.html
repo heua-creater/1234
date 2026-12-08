@@ -6,7 +6,7 @@
 <button id="refresh"><span aria-hidden="true">↻</span> 지금 조회하기</button></div>
 <aside class="facts" aria-label="관측 정보"><dl id="facts"></dl></aside>
 </section>
-<section class="panel" id="history"><div class="section-head"><h2>실제 일별 기록</h2><p id="delta"></p></div><ol id="trend" aria-label="최근 기록 비교"></ol><p class="muted">공개 보존 기록을 우선 표시합니다. 조회 결과는 이 브라우저에도 날짜별로 저장됩니다.</p><div class="actions"><button id="download" disabled>실제 일별 기록 CSV 내려받기</button></div><div class="table"><table><thead><tr><th scope="col">조회 날짜</th><th scope="col">기온</th><th scope="col">출처 시각</th><th scope="col">조회 시각</th><th scope="col">출처</th></tr></thead><tbody id="liveRows"></tbody></table></div>
+<section class="panel" id="history"><div class="section-head"><h2>실제 일별 기록</h2><p id="delta"></p><button id="downloadCsv" type="button" disabled>CSV 내려받기</button></div><ol id="trend" aria-label="최근 기록 비교"></ol><p class="muted">공개 보존 기록을 우선 표시합니다. 조회 결과는 이 브라우저에도 날짜별로 저장됩니다.</p><div class="table"><table><thead><tr><th scope="col">조회 날짜</th><th scope="col">기온</th><th scope="col">출처 시각</th><th scope="col">조회 시각</th><th scope="col">출처</th></tr></thead><tbody id="liveRows"></tbody></table></div>
 <details><summary>과제 플랫폼 영수증에 입력할 값</summary><div id="receipts"></div></details></section>
 <section class="panel" id="replay"><div class="section-head"><h2>장애 테스트</h2><span class="tag">합성 데이터</span></div><p class="muted">테스트나 초기화는 실제 기록에 영향을 주지 않습니다.</p>
 <div class="actions"><label>재생할 테스트 <select id="fixture"></select></label><button id="play">재생</button><button id="recover">다시 시도</button><button id="reset">합성 기록 초기화</button></div>

@@ -1,0 +1,9 @@
+{
+  "startCommit": "86a8751d9e30e32dabdd55ccacea3941cdf60d02",
+  "endCommit": "bf7d2fe705ce4d0c1fbac482824b1a4b6e288ebe",
+  "durationSecondsApprox": 60,
+  "durationSource": "user report",
+  "requests": 1,
+  "reproducedRuns": 2,
+  "reproducedFailedRuns": 1
+}

@@ -8,15 +8,12 @@ const columns = [
   'source_url',
 ];
 
-// Spreadsheet apps may evaluate text that starts with these characters as a formula.
-const formulaStart = /^[=+\-@\t\r]/;
-
 function field(value) {
   if (value === null || value === undefined) return '';
-  // Numbers (e.g. negative temperatures) are data, not text, so they are left as-is.
   let text = String(value);
-  if (typeof value === 'string' && formulaStart.test(text)) text = `'${text}`;
-  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  // 문자열 필드만 수식 방어 (숫자 값은 음수 기온 등을 그대로 유지)
+  if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 export function buildExport(rows) {
