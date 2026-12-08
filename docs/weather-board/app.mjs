@@ -1,4 +1,5 @@
 import {dateKey,sourceUrl,actual,empty,success,failed,delta,fetchReading,replay,errorLabels} from './core.mjs';
+import {buildExport} from './export.mjs';
 
 const $=id=>document.getElementById(id);
 const fixtureNames={
@@ -9,7 +10,7 @@ const fixtureNames={
 const dailyKey='weather-board:live:v1';
 const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'medium'});
 const stamp=value=>value?time.format(new Date(value)):'제공되지 않음';
-let live=empty(),sample=empty(),archive=[];
+let live=empty(),sample=empty(),archive=[],dailyRows=[];
 const storageMessage=()=>{
  $('liveStatus').textContent+=' · 브라우저 저장 공간을 사용할 수 없습니다.';
 };
@@ -39,6 +40,8 @@ function liveView(){
  const rows=new Map(live.rows.map(row=>[row.record_date,row]));
  for(const entry of archive)rows.set(entry.row.record_date,entry.row);
  const daily=[...rows.values()].sort(byDate);
+ dailyRows=daily;
+ $('download').disabled=daily.length===0;
  const row=live.rows.at(-1)||daily.at(-1);
  $('temperature').textContent=row?row.normalized_value+' '+row.unit:'–';
  $('liveStatus').textContent=live.freshness==='stale'?'마지막 정상값 · '+errorLabels[live.error_code]:
@@ -70,6 +73,15 @@ function liveView(){
   block.append(title,note,pre);return block;
  }));
 }
+function downloadRecords(){
+ const file=buildExport(dailyRows);
+ if(!file)return;
+ const url=URL.createObjectURL(new Blob([file.text],{type:file.mime}));
+ const a=document.createElement('a');a.href=url;a.download=file.filename;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),0);
+}
+$('download').onclick=downloadRecords;
 function sampleView(){
  const last=sample.rows.at(-1);
  $('testStatus').textContent=sample.freshness?
