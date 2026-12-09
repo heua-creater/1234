@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  --canvas: #f3f6fb;
+  --surface: #fff;
+  --control: #edf2f9;
+  --ink: #17283e;
+  --muted: #52647c;
+  --line: #d9e3f0;
+  --blue: #2856c5;
+  --red: #b91e3c;
+  --amber: #935400;
+  --green: #087255;
+  --hero: linear-gradient(115deg, #fff 38%, #e4edff 100%);
+}
+
+:root:has([data-argus-theme="dark"]) {
+  color-scheme: dark;
+  --canvas: #080b10;
+  --surface: #101620;
+  --control: #18212e;
+  --ink: #edf3fd;
+  --muted: #a4b2c7;
+  --line: #2c394c;
+  --blue: #89b2ff;
+  --red: #ff8da4;
+  --amber: #f6c46a;
+  --green: #6cdeb1;
+  --hero: linear-gradient(115deg, #101620 38%, #152743 100%);
+}
+
+.stApp, [data-testid="stHeader"] { background: var(--canvas); color: var(--ink); }
+[data-testid="stSidebar"] { background: var(--surface); border-right: 1px solid var(--line); }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stMainBlockContainer"] { max-width: 90rem; padding-top: 2.6rem; }
+.stApp :is(h1, h2, h3, label, [data-testid="stText"], [data-testid="stMetricValue"]) {
+  color: var(--ink);
+}
+.stApp [data-testid="stCaptionContainer"] { color: var(--muted); }
+.argus-header {
+  padding: 1.55rem 2rem;
+  border: 1px solid var(--line);
+  border-left: .3rem solid var(--blue);
+  border-radius: .85rem;
+  background: var(--hero);
+}
+.argus-header h1 { font-weight: 750; margin: 0; letter-spacing: -.04em; }
+.argus-header p { color: var(--muted); margin: .3rem 0 0; }
+.argus-mark { color: var(--blue); font: 700 .75rem monospace; letter-spacing: .12em; }
+[data-testid="stMetric"] {
+  background: var(--surface);
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.st-key-risk-danger, [class*="st-key-summary-danger-"] { --signal: var(--red); }
+.st-key-risk-warning, [class*="st-key-summary-warning-"] { --signal: var(--amber); }
+.st-key-risk-normal, [class*="st-key-summary-normal-"] { --signal: var(--blue); }
+[class*="st-key-summary-success-"] { --signal: var(--green); }
+[class*="st-key-summary-"] [data-testid="stMetric"] { border-top: .2rem solid var(--signal); }
+[class*="st-key-summary-"] [data-testid="stCaptionContainer"] { color: var(--signal); }
+[class*="st-key-risk-"] [data-testid="stMetric"] { border-left: .28rem solid var(--signal); }
+[class*="st-key-risk-"] [data-testid="stMetricValue"] { color: var(--signal); }
+[class*="st-key-risk-"] [role="progressbar"] > div { background-color: var(--signal); }
+
+:root:has([data-argus-theme="dark"]) :is(
+  [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="select"] > div,
+  [data-baseweb="popover"] [role="listbox"], [role="option"], [data-testid="stCodeBlock"],
+  [data-testid="stAlert"], button[kind="secondary"], button[kind="secondaryFormSubmit"],
+  [data-testid="stExpander"] summary
+) {
+  background-color: var(--control);
+  color: var(--ink);
+  border-color: var(--line);
+}
+:root:has([data-argus-theme="dark"]) :is(input, [data-baseweb="select"] span, [role="tab"], summary) {
+  color: var(--ink);
+}
+:root:has([data-argus-theme="dark"]) [role="option"]:hover { background: #263952; }
+:root:has([data-argus-theme="dark"]) [data-testid="stDataFrame"] canvas {
+  filter: invert(.92) hue-rotate(180deg);
+}

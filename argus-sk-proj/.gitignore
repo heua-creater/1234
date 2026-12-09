@@ -1,0 +1,5 @@
+__pycache__/
+.venv-sk-proj/
+state-sk-proj/
+.streamlit/secrets.toml
+.env
