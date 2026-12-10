@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "timezone": "Asia/Seoul",
+  "dateRules": {"calendarDates":"YYYY-MM-DD in Asia/Seoul","timestamps":"UTC ISO 8601, displayed in Asia/Seoul","duration":"whole minutes","overdue":"due earlier than current Seoul date and incomplete"},
+  "tables": {
+    "plans": {"primaryKey":"id","columns":["id","title","start","end","priority","goal","minutes","previous_id","improvement"],"foreignKeys":{"previous_id":"plans.id"}},
+    "plan_versions": {"primaryKey":"id","columns":["id","plan_id","at","snapshot"],"foreignKeys":{"plan_id":"plans.id"},"rule":"Each update snapshots the preceding full row in the same transaction."},
+    "tasks": {"primaryKey":"id","columns":["id","plan_id","title","due","priority","tag","minutes","done","cycle","deleted"],"foreignKeys":{"plan_id":"plans.id"},"rule":"Deletion hides the task from views and aggregates. Reopening increments cycle."},
+    "runs": {"primaryKey":"id","columns":["id","task_id","started","ended","minutes","blocker","completion_cycle"],"foreignKeys":{"task_id":"tasks.id"},"unique":["task_id","completion_cycle"],"rule":"Manual logs have a null completion cycle. Only one completion is accepted per task cycle."},
+    "reviews": {"primaryKey":"plan_id","columns":["plan_id","improvement","updated_at"],"foreignKeys":{"plan_id":"plans.id"}}
+  },
+  "aggregation":"For the selected plan, count active tasks, completed tasks, overdue tasks and distinct tasks with blockers. Sum task estimates and all execution durations of active tasks. The variance is actual minus estimated."
+}

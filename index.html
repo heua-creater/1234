@@ -1,0 +1,235 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모눈 — Plan · Do · See</title>
+<style>
+:root{font-family:"Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;color:#1e2d29;background:#eef0e9;--ink:#1e2d29;--muted:#52625a;--line:#dbe0d6;--green:#164639;--paper:#fcfdf8}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bf6c3e;outline-offset:3px}button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:.65rem .95rem;border-radius:9px;font-weight:650}button:hover{border-color:#658779}button:disabled{opacity:.5;cursor:wait}.primary{background:var(--green);color:white;border-color:var(--green)}.top{background:#f9faf5;border-bottom:1px solid var(--line)}.bar,.wrap{max-width:1220px;margin:auto;padding:0 28px}.bar{height:72px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:850;letter-spacing:-.06em}.mark{width:30px;height:30px;border-radius:8px;background-color:#27594a;background-image:linear-gradient(#ffffff45 1px,transparent 1px),linear-gradient(90deg,#ffffff45 1px,transparent 1px);background-size:7px 7px;background-position:4px 4px}.brand small{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:650}.notice{font-size:14px;margin:20px 0;color:#364d3f;line-height:1.6}.hero{color:#fff;background-color:#173e33;background-image:linear-gradient(#b7e6cf14 1px,transparent 1px),linear-gradient(90deg,#b7e6cf14 1px,transparent 1px);background-size:28px 28px;border-radius:18px;padding:34px 38px;min-height:195px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}.hero h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.07em;margin:9px 0 5px;overflow-wrap:anywhere}.hero p{color:#d7e8de;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.hero small{color:#dcf1a5;font-size:14px}.hero button{background:#dcf1a5;border-color:#dcf1a5;white-space:nowrap}.layout{display:grid;grid-template-columns:234px minmax(0,1fr);gap:20px;margin:22px 0 48px}.side,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.side{align-self:start}.side h2,.panel h2{margin:0 0 14px;font-size:20px;letter-spacing:-.04em}.plans{display:grid;gap:7px}.plans button{text-align:left;overflow-wrap:anywhere}.plans .active,.tabs .active{background:#dfead8;color:#153c30;border-color:#c8d8c2}.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}.tabs button{flex:1;text-align:center;white-space:nowrap}#content h2{font-size:24px}.empty{border:1px dashed #bdcbbd;border-radius:12px;text-align:center;padding:32px 18px;color:var(--muted);line-height:1.55}.empty button{margin-top:10px}.toolbar,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar{margin-bottom:14px}.toolbar input{flex:1;min-width:140px}input,select,textarea{width:100%;padding:.64rem .65rem;border:1px solid #bac8bc;border-radius:8px;background:#fff;color:var(--ink)}.toolbar select{width:auto;max-width:100%}label{display:grid;gap:5px;font-size:14px;font-weight:650}textarea{resize:vertical;min-height:72px}.card{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.card h3{font-size:17px;margin:0 0 6px}.muted{color:var(--muted);font-size:14px;line-height:1.55}.card .actions{margin-top:10px}.card .actions button{font-size:14px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:14px}.meta div,.metric{background:#edf2e8;border:1px solid var(--line);padding:12px;border-radius:10px}.metric{text-align:left}.metric strong{display:block;font-size:24px;margin-top:4px}.goal{white-space:pre-wrap;overflow-wrap:anywhere}.status{margin:10px 0;color:#7c3626;font-size:14px}.foot{margin-top:14px}dialog{width:min(520px,calc(100% - 26px));border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--ink);background:var(--paper);max-height:88vh}dialog::backdrop{background:#142a2470}dialog h2{margin:0 0 14px}.form{display:grid;gap:11px}.form .actions{justify-content:flex-end;margin-top:5px}#evidence:focus{outline:2px solid #658779;border-radius:8px}details{margin:15px 0}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+@media(max-width:700px){.bar,.wrap{padding:0 14px}.layout{grid-template-columns:1fr;gap:12px}.hero{padding:24px;align-items:flex-start;flex-direction:column}.side,.panel{padding:15px}.brand small{display:none}}
+</style></head><body><header class="top"><div class="bar"><div class="brand"><i class="mark" aria-hidden="true"></i>모눈 <small>PLAN · DO · SEE</small></div><button id="export">JSON 내보내기</button></div></header>
+<main class="wrap"><p class="notice">지금은 로그인이 없어 링크를 아는 사람은 누구나 볼 수 있습니다. 남이 봐도 괜찮은 내용만 넣으세요.</p>
+<section class="hero"><div><small>Plan–Do–See 다이어리</small><h1 id="heading">내 학습 플래너</h1><p id="period"></p></div><button id="new">+ 새 계획</button></section>
+<div id="status" class="status" role="status"></div><div class="layout"><aside class="side"><h2>내 계획</h2><div id="plans" class="plans"></div></aside>
+<section class="panel"><nav id="tabs" class="tabs" aria-label="플래너 화면"></nav><div id="content"></div></section></div></main>
+<dialog id="dialog"><form id="form" class="form"></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const dateFormat = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const local = date => dateFormat.format(date).replace(' ','T');
+const today = () => local(new Date()).slice(0,10);
+const priorities = {1:'낮음',2:'보통',3:'높음'};
+let data = {plans:[],tasks:[],runs:[],reviews:[],plan_versions:[]};
+let selected, view='plan', search='', filter='all', order='due', metric='all', ready=false;
+const tabs = {plan:'계획',tasks:'할 일',runs:'실행 기록',review:'회고'};
+function e(tag, text, cls) {
+  const node=document.createElement(tag);
+  if (text != null) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+}
+function button(label, action, cls) {
+  const node=e('button',label,cls);
+  node.type='button';
+  node.onclick=action;
+  return node;
+}
+const current = () => data.plans.find(p=>p.id===selected);
+const liveTasks = () => data.tasks.filter(t=>t.plan_id===selected && !t.deleted);
+const taskRuns = t => data.runs.filter(r=>r.task_id===t.id).sort((a,b)=>b.started.localeCompare(a.started)||a.id.localeCompare(b.id));
+const late = t => !t.done && t.due<today();
+const blocked = t => taskRuns(t).some(r=>r.blocker);
+function selectPlan(id) {
+  selected=id; view='plan'; search=''; filter='all'; metric='all'; render();
+}
+async function load() {
+  const response=await fetch('/api/diary');
+  if (!response.ok) throw new Error('서버 기록을 불러오지 못했습니다. 새로고침해 주세요.');
+  data=await response.json();
+  data.plans.sort((a,b)=>b.start.localeCompare(a.start)||a.id.localeCompare(b.id));
+  if (!current()) selected=data.plans[0]?.id;
+  ready=true;
+  render();
+}
+async function save(body) {
+  const response=await fetch('/api/diary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result=await response.json();
+  if (!response.ok) throw new Error(result.error);
+  await load();
+  return result;
+}
+async function act(body) {
+  $('status').textContent='';
+  try { await save(body); } catch(error) { $('status').textContent=error.message; }
+}
+function empty(text, action) {
+  const node=e('div',null,'empty');
+  node.append(e('div',text));
+  if(action) node.append(action);
+  return node;
+}
+function render() {
+  const plan=current();
+  $('heading').textContent=plan?.title||'내 학습 플래너';
+  $('period').textContent=plan ? plan.start+' ~ '+plan.end+' · 서울 시간 기준' : '';
+  $('plans').replaceChildren(...data.plans.map(p=>button(p.title,()=>selectPlan(p.id),p.id===selected?'active':'')));
+  if(!data.plans.length) $('plans').append(e('p','등록된 계획이 없습니다.','muted'));
+  $('tabs').replaceChildren(...Object.entries(tabs).map(([key,label])=>button(label,()=>{view=key;render();},view===key?'active':'')));
+  const box=$('content');
+  box.replaceChildren();
+  if(!plan) {box.append(empty('계획을 등록하면 할 일, 실행 기록, 회고를 연결할 수 있어요.',button('첫 계획 등록',()=>planForm(),'primary')));return;}
+  if(view==='plan') showPlan(box,plan);
+  if(view==='tasks') showTasks(box);
+  if(view==='runs') showRuns(box);
+  if(view==='review') showReview(box);
+}
+function showPlan(box, plan) {
+  const meta=e('div',null,'meta');
+  for(const detail of ['우선순위 '+priorities[plan.priority],'예상 '+plan.minutes+'분']) meta.append(e('div',detail));
+  box.append(e('h2','계획 개요'),meta,e('h3','성공 기준'),e('p',plan.goal,'goal'));
+  if(plan.previous_id) box.append(e('h3','이전 회고에서 반영한 개선점'),e('p',plan.improvement,'goal'));
+  box.append(button('계획 수정',()=>planForm(plan)));
+  const history=data.plan_versions.filter(v=>v.plan_id===plan.id).sort((a,b)=>b.at.localeCompare(a.at)||a.id.localeCompare(b.id));
+  const details=e('details');
+  details.append(e('summary','수정 이력 '+history.length+'건'));
+  for(const entry of history) {
+    const old=JSON.parse(entry.snapshot);
+    details.append(e('pre',local(new Date(entry.at)).replace('T',' ')+' KST\n'+old.title+' · '+old.start+' ~ '+old.end+'\n우선순위 '+priorities[old.priority]+' · '+old.minutes+'분\n'+old.goal,'card'));
+  }
+  if(!history.length) details.append(e('p','아직 수정 이력이 없어요.','muted'));
+  box.append(details);
+}
+function taskCard(t, buttons=true) {
+  const card=e('article',null,'card'); card.id='task-'+t.id;
+  const badge=t.done?'완료':late(t)?'지연':'진행 중';
+  card.append(e('h3',t.title),e('div',badge+' · 마감 '+t.due+' · 우선순위 '+priorities[t.priority]+' · 예상 '+t.minutes+'분'+(t.tag?' · #'+t.tag:''),'muted'));
+  if(buttons) {
+    const row=e('div',null,'actions');
+    row.append(button('수정',()=>taskForm(t)),button('실행 기록',()=>runForm(t,false)),
+      t.done?button('완료 취소',()=>act({action:'reopen',id:t.id,cycle:t.cycle})):button('완료',()=>runForm(t,true),'primary'),
+      button('삭제',()=>{if(confirm('이 할 일을 삭제할까요? 회고 집계에서도 제외됩니다.')) act({action:'delete',id:t.id});}));
+    card.append(row);
+  }
+  return card;
+}
+function control(options,value,change,label) {
+  const sel=e('select');
+  sel.setAttribute('aria-label',label);
+  for(const [key,name] of Object.entries(options)) sel.append(new Option(name,key));
+  sel.value=value;sel.onchange=()=>change(sel.value);return sel;
+}
+function showTasks(box) {
+  const bar=e('div',null,'toolbar'), results=e('div'), input=e('input');
+  input.type='search';input.placeholder='제목 또는 태그 검색';input.setAttribute('aria-label','할 일 검색');input.value=search;
+  const paint=()=>{
+    const list=liveTasks().filter(t=>[t.title,t.tag].some(x=>x.toLowerCase().includes(search.trim().toLowerCase())) &&
+      (filter==='all'||filter==='done'&&t.done||filter==='open'&&!t.done||filter==='late'&&late(t)));
+    list.sort((a,b)=>(order==='priority'?(b.priority-a.priority||a.due.localeCompare(b.due)):a.due.localeCompare(b.due))||a.id.localeCompare(b.id));
+    results.replaceChildren(...(list.length?list.map(t=>taskCard(t)):[empty('조건에 맞는 할 일이 없어요.')]));
+  };
+  input.oninput=()=>{search=input.value;paint();};
+  bar.append(input,control({all:'전체',open:'미완료',done:'완료',late:'지연'},filter,v=>{filter=v;paint();},'상태 필터'),
+    control({due:'마감일 빠른 순',priority:'우선순위 높은 순'},order,v=>{order=v;paint();},'정렬'),
+    button('+ 할 일',()=>taskForm(),'primary'));
+  box.append(e('h2','할 일'),bar,results);
+  paint();
+}
+function addRuns(card,t,subset=taskRuns(t)) {
+  for(const r of subset) {
+    card.append(e('p',local(new Date(r.started)).replace('T',' ')+' ~ '+local(new Date(r.ended)).replace('T',' ')+' KST · 실제 '+r.minutes+'분'+(r.completion_cycle!==null?' · 완료 기록':'')+(r.blocker?' · 막힌 이유 '+r.blocker:''),'muted'));
+  }
+}
+function showRuns(box) {
+  box.append(e('h2','실행 기록'));
+  const tasks=liveTasks();
+  if(!tasks.length) box.append(empty('할 일을 등록하면 실제 실행을 기록할 수 있어요.',button('할 일로 이동',()=>{view='tasks';render();})));
+  for(const t of tasks) {
+    const card=taskCard(t,false);
+    addRuns(card,t);
+    card.append(button('+ 실행 기록',()=>runForm(t,false)));
+    box.append(card);
+  }
+}
+function showReview(box) {
+  const tasks=liveTasks(), done=tasks.filter(t=>t.done), overdue=tasks.filter(late), blockers=tasks.filter(blocked);
+  const expected=tasks.reduce((sum,t)=>sum+t.minutes,0);
+  const actual=tasks.flatMap(taskRuns).reduce((sum,r)=>sum+r.minutes,0);
+  const metrics={all:['계획',tasks,tasks.length+'건'],done:['완료',done,done.length+'건'],late:['지연',overdue,overdue.length+'건'],blocked:['막힘',blockers,blockers.length+'건'],expected:['예상',tasks,expected+'분'],actual:['실제',tasks.filter(t=>taskRuns(t).length),actual+'분'],diff:['차이',tasks,(actual-expected)+'분']};
+  const grid=e('div',null,'meta'), evidence=e('section');
+  evidence.id='evidence'; evidence.tabIndex=-1;
+  function showEvidence(){
+    const [label,list]=metrics[metric];
+    evidence.replaceChildren(e('h3',label+' 근거 기록'));
+    if(!list.length) evidence.append(e('p','해당 기록이 없어요.','muted'));
+    for(const t of list) {
+      const card=taskCard(t,false);
+      if(metric==='blocked') addRuns(card,t,taskRuns(t).filter(r=>r.blocker));
+      if(metric==='actual'||metric==='diff') addRuns(card,t);
+      evidence.append(card);
+    }
+  }
+  for(const [key,[label,,total]] of Object.entries(metrics)) {
+    const tile=button(label,()=>{metric=key;showEvidence();evidence.focus();},'metric');
+    tile.append(e('strong',total));grid.append(tile);
+  }
+  const review=data.reviews.find(r=>r.plan_id===selected);
+  const row=e('div',null,'actions');
+  row.append(button(review?'개선점 수정':'개선점 기록',()=>reviewForm()));
+  if(review) row.append(button('다음 계획에 반영',()=>planForm(null,true),'primary'));
+  box.append(e('h2','회고'),grid,evidence,e('h3','다음 계획에 반영할 개선점'),e('p',review?.improvement||'기록한 개선점이 없어요.','goal'),row);
+  showEvidence();
+}
+function field(name,label,type,initial,options={}) {
+  const wrapper=e('label',label);
+  const input=e(type==='select'?'select':type==='textarea'?'textarea':'input');
+  if(type==='select') for(const [value,text] of Object.entries(priorities)) input.append(new Option(text,value));
+  else if(type!=='textarea') input.type=type;
+  input.name=name;input.value=initial??'';input.required=!options.optional;
+  if(type==='number'){input.min='0';input.max='100000';input.step='1';}
+  if(options.max) input.maxLength=options.max;
+  wrapper.append(input);return wrapper;
+}
+function openForm(title,fields,submit,label='저장') {
+  const form=$('form'), dialog=$('dialog'), error=e('div',null,'status'), go=e('button',label,'primary');
+  error.setAttribute('role','alert');go.type='submit';
+  const actions=e('div',null,'actions');
+  actions.append(button('닫기',()=>dialog.close()),go);
+  form.replaceChildren(e('h2',title),...fields,error,actions);
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(go.disabled) return;
+    go.disabled=true;error.textContent='';
+    try {await submit(Object.fromEntries(new FormData(form)));dialog.close();}
+    catch(problem){error.textContent=problem.message;}
+    finally{go.disabled=false;}
+  };
+  dialog.showModal();
+}
+function planForm(p,next=false){
+  const previous=next?selected:undefined;
+  openForm(p?'계획 수정':next?'다음 계획':'새 계획',[
+    field('title','계획명','text',p?.title,{max:100}),field('start','시작일','date',p?.start||today()),field('end','종료일','date',p?.end||today()),
+    field('priority','우선순위','select',p?.priority||2),field('goal','성공 기준','textarea',p?.goal,{max:1000}),field('minutes','예상 시간 (분)','number',p?.minutes)
+  ],async b=>{const result=await save({...b,action:'plan',id:p?.id,previous,priority:+b.priority,minutes:+b.minutes});selectPlan(result.id);});
+}
+function taskForm(t){
+  openForm(t?'할 일 수정':'새 할 일',[
+    field('title','할 일','text',t?.title,{max:140}),field('due','마감일','date',t?.due||current().end),field('priority','우선순위','select',t?.priority||2),
+    field('tag','태그','text',t?.tag,{optional:true,max:60}),field('minutes','예상 시간 (분)','number',t?.minutes)
+  ],b=>save({...b,action:'task',plan:selected,id:t?.id,priority:+b.priority,minutes:+b.minutes}));
+}
+function runForm(t,complete){
+  const key=crypto.randomUUID();
+  openForm(complete?'완료 기록':'실행 기록 추가',[
+    field('started','시작 시각 (KST)','datetime-local',local(new Date())),field('ended','종료 시각 (KST)','datetime-local',local(new Date())),
+    field('minutes','실제 소요 시간 (분)','number',''),field('blocker','막힌 이유','textarea','',{optional:true,max:500})
+  ],b=>save({...b,action:'run',id:t.id,key,cycle:t.cycle,complete,minutes:+b.minutes,started:b.started+'+09:00',ended:b.ended+'+09:00'}),complete?'완료 저장':'실행 저장');
+}
+function reviewForm(){
+  openForm('회고 개선점',[field('improvement','다음 계획에 반영할 내용','textarea',data.reviews.find(r=>r.plan_id===selected)?.improvement,{max:1000})],b=>save({...b,action:'review',plan:selected}));
+}
+$('new').onclick=()=>{if(ready) planForm();};
+$('export').onclick=async()=>{
+  try{
+    await load();
+    const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,timezone:'Asia/Seoul',...data},null,2)],{type:'application/json'}));
+    const a=e('a');a.href=url;a.download='monun-diary-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(error){$('status').textContent=error.message;}
+};
+load().catch(error=>{$('status').textContent=error.message;});
+</script></body></html>
