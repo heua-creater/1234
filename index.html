@@ -4,8 +4,10 @@
 @media(max-width:760px){.bar,.wrap{padding:0 14px}.bar{min-height:62px}.layout{grid-template-columns:1fr;gap:15px}.hero{padding:21px 17px 12px}.panel{padding:0 17px 23px}.brand small{display:none}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}.calendar{border-top:0;padding-top:0}.calendar-grid span,.calendar-grid button{font-size:13px}.plans{margin-bottom:0}.tabs{gap:12px}}
 @media(max-width:390px){.side{grid-template-columns:1fr}.calendar{border-top:1px solid var(--line)}}
 .priority-1,.plans .priority-1{color:#1757a4}.priority-2,.plans .priority-2{color:#171717}.priority-3,.plans .priority-3{color:#a82025}.priority-label{font-weight:700}
-</style></head><body><header class="top"><div class="bar"><div class="brand"><i class="mark" aria-hidden="true"></i>모눈 <small>PLAN · DO · SEE</small></div><button id="export">JSON 내보내기</button></div></header>
-<main class="wrap"><p class="notice">과제용 공개 모드에서는 링크를 아는 사람이 기록을 볼 수 있습니다. 공개해도 괜찮은 내용만 입력하세요.</p>
+.auth-shell{max-width:450px;margin:56px auto;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:9px}.auth-shell h1{margin:0 0 16px}[hidden]{display:none!important}.account-actions{display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body><header class="top"><div class="bar"><div class="brand"><i class="mark" aria-hidden="true"></i>모눈 <small>PLAN · DO · SEE</small></div><div class="account-actions" id="account-actions" hidden><button id="import">과제 6 가져오기</button><button id="export">JSON 내보내기</button><button id="password">비밀번호 변경</button><button id="logout">로그아웃</button></div></div></header>
+<section class="auth-shell" id="auth-shell" hidden><h1 id="auth-title">로그인</h1><form class="form" id="auth-form"><label>아이디<input name="username" autocomplete="username" required maxlength="32"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label><div id="auth-status" role="status"></div><div class="actions"><button type="button" id="auth-switch">회원가입</button><button class="primary" id="auth-submit">로그인</button></div></form></section>
+<main class="wrap" id="diary-shell" hidden><p class="notice" id="who"></p>
 <div id="status" class="status" role="status"></div>
 <div class="layout"><aside class="side" aria-label="계획과 달력"><div><div class="side-title"><h2>내 계획</h2><button id="new">+ 새 계획</button></div><div id="plans" class="plans"></div></div><div id="calendar" class="calendar"></div></aside>
 <div class="notebook"><header class="hero"><div><h1 id="heading">내 학습 플래너</h1><p id="period"></p></div><div class="date" id="today-label"></div></header>
@@ -46,6 +48,7 @@ function selectPlan(id) {
 }
 async function load() {
   const response=await fetch('/api/diary');
+  if(response.status===401){showAccount(null);throw new Error('로그인이 필요합니다.');}
   if (!response.ok) throw new Error('서버 기록을 불러오지 못했습니다. 새로고침해 주세요.');
   data=await response.json();
   data.plans.sort((a,b)=>b.start.localeCompare(a.start)||a.id.localeCompare(b.id));
@@ -280,5 +283,78 @@ $('export').onclick=async()=>{
     const a=e('a');a.href=url;a.download='monun-diary-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch(error){$('status').textContent=error.message;}
 };
-load().catch(error=>{$('status').textContent=error.message;});
+let authMode='login';
+function showAccount(username){
+  $('diary-shell').hidden=!username;
+  $('account-actions').hidden=!username;
+  $('auth-shell').hidden=!!username;
+  $('who').textContent=username?username+'님의 다이어리':'';
+  if(!username){
+    data={plans:[],tasks:[],runs:[],reviews:[],plan_versions:[]};
+    selected=undefined;ready=false;
+    $('plans').replaceChildren();$('content').replaceChildren();
+  }
+}
+function showAuthMode(mode){
+  authMode=mode;
+  const label=mode==='login'?'로그인':'회원가입';
+  $('auth-title').textContent=label;$('auth-submit').textContent=label;
+  $('auth-switch').textContent=mode==='login'?'회원가입':'로그인';
+  $('auth-form').elements.password.autocomplete=mode==='login'?'current-password':'new-password';
+}
+async function post(path,body){
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error);
+  return result;
+}
+$('auth-switch').onclick=()=>{showAuthMode(authMode==='login'?'signup':'login');$('auth-status').textContent='';};
+$('auth-form').onsubmit=async event=>{
+  event.preventDefault();
+  const submit=$('auth-submit');
+  if(submit.disabled) return;
+  submit.disabled=true;
+  $('auth-status').textContent='';
+  try{
+    const result=await post('/api/auth/'+authMode,Object.fromEntries(new FormData(event.currentTarget)));
+    $('auth-form').elements.password.value='';
+    if(authMode==='signup'){
+      showAuthMode('login');
+      $('auth-status').textContent='가입됐어요. 로그인해 주세요.';
+      return;
+    }
+    showAccount(result.username);
+    await load();
+  }catch(error){(ready||$('auth-shell').hidden?$('status'):$('auth-status')).textContent=error.message;}
+  finally{submit.disabled=false;}
+};
+$('logout').onclick=async()=>{
+  try{await post('/api/auth/logout',{});location.reload();}
+  catch(error){$('status').textContent=error.message;}
+};
+$('password').onclick=()=>{
+  const fields=[field('password','현재 비밀번호','password',null,{max:128}),field('next','새 비밀번호 (12자 이상)','password',null,{max:128})];
+  fields[0].querySelector('input').autocomplete='current-password';
+  fields[1].querySelector('input').autocomplete='new-password';
+  openForm('비밀번호 변경',fields,async body=>{await post('/api/auth/password',body);location.reload();});
+};
+$('import').onclick=()=>{
+  const upload=field('file','모눈 과제 6 내보내기 파일','file');
+  upload.querySelector('input').accept='.json,application/json';
+  openForm('과제 6 기록 가져오기',[upload],async ({file})=>{
+    if(file.size>240000) throw new Error('파일은 240KB 이하로 선택해 주세요.');
+    const result=await post('/api/import',JSON.parse(await file.text()));
+    await load();
+    $('status').textContent='계획 '+result.plans+'개와 실행 기록 '+result.runs+'건을 가져왔어요.';
+  });
+};
+(async()=>{
+  try{
+    const response=await fetch('/api/auth/me');
+    if(!response.ok) throw new Error('서버에 접속할 수 없습니다.');
+    const {username}=await response.json();
+    showAccount(username);
+    if(username) await load();
+  }catch(error){showAccount(null);$('auth-status').textContent=error.message;}
+})();
 </script></body></html>
